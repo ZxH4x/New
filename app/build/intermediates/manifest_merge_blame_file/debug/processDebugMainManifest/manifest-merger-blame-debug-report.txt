@@ -1,0 +1,180 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.sinan.ffgodmode"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="28"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:3:5-67
+11-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:3:22-64
+12    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+12-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:4:5-77
+12-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:4:22-74
+13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+13-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:5:5-89
+13-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:5:22-86
+14    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+14-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:6:5-78
+14-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:6:22-75
+15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+15-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:7:5-77
+15-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:7:22-74
+16
+17    <permission
+17-->[androidx.core:core:1.13.1] /home/codespace/.gradle/caches/transforms-4/b5dccbc66fa8c8f0bc15818d8abe9534/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+18        android:name="com.sinan.ffgodmode.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+18-->[androidx.core:core:1.13.1] /home/codespace/.gradle/caches/transforms-4/b5dccbc66fa8c8f0bc15818d8abe9534/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+19        android:protectionLevel="signature" />
+19-->[androidx.core:core:1.13.1] /home/codespace/.gradle/caches/transforms-4/b5dccbc66fa8c8f0bc15818d8abe9534/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+20
+21    <uses-permission android:name="com.sinan.ffgodmode.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+21-->[androidx.core:core:1.13.1] /home/codespace/.gradle/caches/transforms-4/b5dccbc66fa8c8f0bc15818d8abe9534/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+21-->[androidx.core:core:1.13.1] /home/codespace/.gradle/caches/transforms-4/b5dccbc66fa8c8f0bc15818d8abe9534/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+22    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+22-->[dev.rikka.shizuku:provider:12.2.0] /home/codespace/.gradle/caches/transforms-4/90953789a876b0137cadd7e6476833da/transformed/provider-12.2.0/AndroidManifest.xml:10:5-78
+22-->[dev.rikka.shizuku:provider:12.2.0] /home/codespace/.gradle/caches/transforms-4/90953789a876b0137cadd7e6476833da/transformed/provider-12.2.0/AndroidManifest.xml:10:22-75
+23
+24    <application
+24-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:8:5-36:19
+25        android:allowBackup="false"
+25-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:9:9-36
+26        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+26-->[androidx.core:core:1.13.1] /home/codespace/.gradle/caches/transforms-4/b5dccbc66fa8c8f0bc15818d8abe9534/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+27        android:debuggable="true"
+28        android:extractNativeLibs="false"
+29        android:label="FF GodMode"
+29-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:10:9-35
+30        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" >
+30-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:11:9-68
+31        <activity
+31-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:12:9-17:20
+32            android:name="com.sinan.ffgodmode.MainActivity"
+32-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:12:19-47
+33            android:exported="true" >
+33-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:12:48-71
+34            <intent-filter>
+34-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:13:13-16:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:14:17-69
+35-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:14:25-66
+36
+37                <category android:name="android.intent.category.LAUNCHER" />
+37-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:15:17-77
+37-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:15:27-74
+38            </intent-filter>
+39        </activity>
+40
+41        <service
+41-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:18:9-25:19
+42            android:name="com.sinan.ffgodmode.PacketVpnService"
+42-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:19:13-45
+43            android:exported="false"
+43-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:21:13-37
+44            android:permission="android.permission.BIND_VPN_SERVICE" >
+44-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:20:13-69
+45            <intent-filter>
+45-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:22:13-24:29
+46                <action android:name="android.net.VpnService" />
+46-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:23:17-65
+46-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:23:25-62
+47            </intent-filter>
+48        </service>
+49        <service
+49-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:26:9-29:58
+50            android:name="com.sinan.ffgodmode.EspOverlayService"
+50-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:27:13-46
+51            android:exported="false"
+51-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:28:13-37
+52            android:foregroundServiceType="specialUse" />
+52-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:29:13-55
+53
+54        <provider
+55            android:name="rikka.shizuku.ShizukuProvider"
+55-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:31:13-57
+56            android:authorities="com.sinan.ffgodmode.shizuku"
+56-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:32:13-59
+57            android:exported="true"
+57-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:34:13-36
+58            android:multiprocess="false"
+58-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:33:13-41
+59            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+59-->/workspaces/New/FreeFireGodMode/FreeFireGodMode/app/src/main/AndroidManifest.xml:35:13-79
+60        <provider
+60-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+61            android:name="androidx.startup.InitializationProvider"
+61-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+62            android:authorities="com.sinan.ffgodmode.androidx-startup"
+62-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+63            android:exported="false" >
+63-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+64            <meta-data
+64-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+65                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+65-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+66                android:value="androidx.startup" />
+66-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/transforms-4/e13ce3ff42acae7a6b6e32b61572f81c/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+67            <meta-data
+67-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/codespace/.gradle/caches/transforms-4/f5f5238dae73784aa6b727581e2b133d/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+68                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+68-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/codespace/.gradle/caches/transforms-4/f5f5238dae73784aa6b727581e2b133d/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+69                android:value="androidx.startup" />
+69-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/codespace/.gradle/caches/transforms-4/f5f5238dae73784aa6b727581e2b133d/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+70            <meta-data
+70-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+71                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+71-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+72                android:value="androidx.startup" />
+72-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+73        </provider>
+74
+75        <meta-data
+75-->[dev.rikka.shizuku:provider:12.2.0] /home/codespace/.gradle/caches/transforms-4/90953789a876b0137cadd7e6476833da/transformed/provider-12.2.0/AndroidManifest.xml:13:9-15:36
+76            android:name="moe.shizuku.client.V3_SUPPORT"
+76-->[dev.rikka.shizuku:provider:12.2.0] /home/codespace/.gradle/caches/transforms-4/90953789a876b0137cadd7e6476833da/transformed/provider-12.2.0/AndroidManifest.xml:14:13-57
+77            android:value="true" />
+77-->[dev.rikka.shizuku:provider:12.2.0] /home/codespace/.gradle/caches/transforms-4/90953789a876b0137cadd7e6476833da/transformed/provider-12.2.0/AndroidManifest.xml:15:13-33
+78
+79        <receiver
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+80            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+81            android:directBootAware="false"
+81-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+82            android:enabled="true"
+82-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+83            android:exported="true"
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+84            android:permission="android.permission.DUMP" >
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+85            <intent-filter>
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+86                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+86-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+87            </intent-filter>
+88            <intent-filter>
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+89                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+90            </intent-filter>
+91            <intent-filter>
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+92                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+93            </intent-filter>
+94            <intent-filter>
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+95                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/codespace/.gradle/caches/transforms-4/f9ddcfd4d5e8a1204e136aa968cfb20d/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+96            </intent-filter>
+97        </receiver>
+98    </application>
+99
+100</manifest>

@@ -1,0 +1,3 @@
+-keep class rikka.shizuku.Shizuku { *; }
+-keep class rikka.shizuku.ShizukuRemoteProcess { *; }
+-dontwarn androidx.annotation.**

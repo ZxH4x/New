@@ -1,0 +1,62 @@
+package com.sinan.ffgodmode
+
+import android.Manifest
+import android.content.Intent
+import android.net.VpnService
+import android.os.Build
+import android.os.Bundle
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 48, 48, 48)
+        }
+        root.addView(Button(this).apply {
+            text = "1. Connect Shizuku"
+            setOnClickListener {
+                if (!ShizukuBridge.isReady()) ShizukuBridge.requestPermission()
+                else Toast.makeText(this@MainActivity, "Shizuku ready", Toast.LENGTH_SHORT).show()
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "2. Start VPN"
+            setOnClickListener {
+                val prep = VpnService.prepare(this@MainActivity)
+                if (prep != null) startActivityForResult(prep, 100)
+                else startVpn()
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "3. Start ESP"
+            setOnClickListener {
+                if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 101)
+                startForegroundService(Intent(this@MainActivity, EspOverlayService::class.java))
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "Stop all"
+            setOnClickListener {
+                stopService(Intent(this@MainActivity, PacketVpnService::class.java))
+                stopService(Intent(this@MainActivity, EspOverlayService::class.java))
+            }
+        })
+        setContentView(root)
+    }
+
+    private fun startVpn() {
+        startForegroundService(Intent(this, PacketVpnService::class.java))
+        Toast.makeText(this, "VPN started", Toast.LENGTH_SHORT).show()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 100 && resultCode == RESULT_OK) startVpn()
+    }
+}
