@@ -75,18 +75,16 @@ class EspView(context: Context) : android.view.View(context) {
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val entities = PacketEngine.entities.values
+        val entities = EntityExtractor.entities
         if (entities.isEmpty()) return
         val cx = width / 2f
         val cy = height / 2f
         for (e in entities) {
-            if (e.hp <= 0) continue
-            val sx = cx + e.x * 50f
-            val sy = cy - e.z * 50f
+            val sx = cx + e.x * 20f
+            val sy = cy - e.y * 20f
             val boxH = 120f
             val boxW = 60f
             canvas.drawRect(sx - boxW / 2, sy - boxH, sx + boxW / 2, sy, paint)
-            canvas.drawText("HP ${e.hp}", sx, sy - boxH - 8, text)
             canvas.drawLine(cx, cy, sx, sy, paint)
         }
         invalidate()

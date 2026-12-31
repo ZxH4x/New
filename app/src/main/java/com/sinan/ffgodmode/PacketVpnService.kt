@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.util.Log
 import java.io.FileInputStream
 import java.net.DatagramPacket
 import java.net.DatagramSocket
@@ -50,20 +51,26 @@ class PacketVpnService : VpnService() {
         while (running) {
             val len = try { input.read(buffer) } catch (_: Exception) { break }
             if (len <= 0) continue
+
             val ihl = (buffer[0].toInt() and 0x0F) * 4
             val protocol = buffer[9].toInt() and 0xFF
-            if (protocol != 17) continue
-            val dstPort = ((buffer[ihl + 2].toInt() and 0xFF) shl 8) or (buffer[ihl + 3].toInt() and 0xFF)
-            val udpLen = ((buffer[ihl + 4].toInt() and 0xFF) shl 8) or (buffer[ihl + 5].toInt() and 0xFF)
-            val payloadLen = udpLen - 8
-            if (payloadLen <= 0) continue
-            val payload = buffer.copyOfRange(ihl + 8, ihl + 8 + payloadLen)
-            PacketEngine.feed(payload)
-            try {
-                val dstIp = InetAddress.getByAddress(buffer.copyOfRange(16, 20))
-                val pkt = DatagramPacket(payload, payload.size, InetSocketAddress(dstIp, dstPort))
-                upstream?.send(pkt)
-            } catch (_: Exception) {}
+
+            if (protocol == 17) { // UDP
+                val dstPort = ((buffer[ihl + 2].toInt() and 0xFF) shl 8) or (buffer[ihl + 3].toInt() and 0xFF)
+                val udpLen = ((buffer[ihl + 4].toInt() and 0xFF) shl 8) or (buffer[ihl + 5].toInt() and 0xFF)
+                val payloadLen = udpLen - 8
+                if (payloadLen <= 0) continue
+                val payload = buffer.copyOfRange(ihl + 8, ihl + 8 + payloadLen)
+                val dec = PacketDecoder.decode(payload)
+                if (dec.protobufTree != null) {
+                    EntityExtractor.extract(dec.protobufTree)
+                }
+                try {
+                    val dstIp = InetAddress.getByAddress(buffer.copyOfRange(16, 20))
+                    val pkt = DatagramPacket(payload, payload.size, InetSocketAddress(dstIp, dstPort))
+                    upstream?.send(pkt)
+                } catch (_: Exception) {}
+            }
         }
     }
 
@@ -71,7 +78,7 @@ class PacketVpnService : VpnService() {
         running = false
         tun?.close()
         upstream?.close()
-        PacketEngine.reset()
+        EntityExtractor.clear()
         super.onDestroy()
     }
 

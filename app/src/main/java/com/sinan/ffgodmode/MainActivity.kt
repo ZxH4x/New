@@ -19,29 +19,25 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 48, 48, 48)
         }
+
         root.addView(Button(this).apply {
-            text = "1. Connect Shizuku"
-            setOnClickListener {
-                if (!ShizukuBridge.isReady()) ShizukuBridge.requestPermission()
-                else Toast.makeText(this@MainActivity, "Shizuku ready", Toast.LENGTH_SHORT).show()
-            }
-        })
-        root.addView(Button(this).apply {
-            text = "2. Start VPN (FF + FF MAX)"
+            text = "1. Start VPN (FF + FF MAX)"
             setOnClickListener {
                 val prep = VpnService.prepare(this@MainActivity)
                 if (prep != null) startActivityForResult(prep, 100)
                 else startVpn()
             }
         })
+
         root.addView(Button(this).apply {
-            text = "3. Overlay Permission"
+            text = "2. Overlay Permission"
             setOnClickListener {
                 startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
             }
         })
+
         root.addView(Button(this).apply {
-            text = "4. Start ESP"
+            text = "3. Start ESP"
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     Toast.makeText(this@MainActivity, "Grant overlay first", Toast.LENGTH_SHORT).show()
@@ -51,6 +47,7 @@ class MainActivity : AppCompatActivity() {
                 startForegroundService(Intent(this@MainActivity, EspOverlayService::class.java))
             }
         })
+
         root.addView(Button(this).apply {
             text = "Stop all"
             setOnClickListener {
@@ -58,6 +55,7 @@ class MainActivity : AppCompatActivity() {
                 stopService(Intent(this@MainActivity, EspOverlayService::class.java))
             }
         })
+
         setContentView(root)
     }
 
