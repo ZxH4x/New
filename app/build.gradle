@@ -9,7 +9,7 @@ android {
         applicationId "com.sinan.ffgodmode"
         minSdk 28
         targetSdk 34
-        versionCode (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2)
+        versionCode ((System.getenv("GITHUB_RUN_NUMBER") ?: "2").toInteger())
         versionName "2.0"
     }
 
