@@ -1,6 +1,8 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
 
+def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "2").toInteger()
+
 android {
     namespace 'com.sinan.ffgodmode'
     compileSdk 34
@@ -9,7 +11,7 @@ android {
         applicationId "com.sinan.ffgodmode"
         minSdk 28
         targetSdk 34
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "2").toInteger()
+        versionCode buildNumber
         versionName "2.0"
     }
 
@@ -23,10 +25,13 @@ android {
     }
 
     buildTypes {
-        debug { signingConfig signingConfigs.custom }
+        debug {
+            signingConfig signingConfigs.custom
+        }
         release {
             signingConfig signingConfigs.custom
             minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
