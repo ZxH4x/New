@@ -2,9 +2,11 @@ package com.sinan.ffgodmode
 
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -25,7 +27,7 @@ class MainActivity : AppCompatActivity() {
             }
         })
         root.addView(Button(this).apply {
-            text = "2. Start VPN"
+            text = "2. Start VPN (FF + FF MAX)"
             setOnClickListener {
                 val prep = VpnService.prepare(this@MainActivity)
                 if (prep != null) startActivityForResult(prep, 100)
@@ -33,8 +35,18 @@ class MainActivity : AppCompatActivity() {
             }
         })
         root.addView(Button(this).apply {
-            text = "3. Start ESP"
+            text = "3. Overlay Permission"
             setOnClickListener {
+                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "4. Start ESP"
+            setOnClickListener {
+                if (!Settings.canDrawOverlays(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, "Grant overlay first", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
                 if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 101)
                 startForegroundService(Intent(this@MainActivity, EspOverlayService::class.java))
             }

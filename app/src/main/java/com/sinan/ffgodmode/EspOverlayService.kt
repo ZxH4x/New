@@ -12,6 +12,7 @@ import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
+import android.provider.Settings
 import android.view.WindowManager
 
 class EspOverlayService : Service() {
@@ -21,6 +22,10 @@ class EspOverlayService : Service() {
     override fun onCreate() {
         super.onCreate()
         startForeground(2, notification())
+        if (!Settings.canDrawOverlays(this)) {
+            stopSelf()
+            return
+        }
         wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         val v = EspView(this)
         val lp = WindowManager.LayoutParams(
@@ -32,12 +37,16 @@ class EspOverlayService : Service() {
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         )
-        wm.addView(v, lp)
-        view = v
+        try {
+            wm.addView(v, lp)
+            view = v
+        } catch (_: Exception) {
+            stopSelf()
+        }
     }
 
     override fun onDestroy() {
-        view?.let { wm.removeView(it) }
+        try { view?.let { wm.removeView(it) } } catch (_: Exception) {}
         super.onDestroy()
     }
 

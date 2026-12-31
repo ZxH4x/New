@@ -30,14 +30,17 @@ class PacketVpnService : VpnService() {
     }
 
     private fun establish(): ParcelFileDescriptor? {
-        return Builder()
+        val builder = Builder()
             .addAddress("10.0.0.2", 32)
             .addRoute("0.0.0.0", 0)
             .addDnsServer("1.1.1.1")
             .setMtu(1500)
             .setSession("FFGodMode")
-            .addAllowedApplication("com.dts.freefireth")
-            .establish()
+
+        try { builder.addAllowedApplication("com.dts.freefireth") } catch (_: Exception) {}
+        try { builder.addAllowedApplication("com.dts.freefiremax") } catch (_: Exception) {}
+
+        return builder.establish()
     }
 
     private fun readLoop() {

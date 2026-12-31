@@ -1,5 +1,6 @@
 package com.sinan.ffgodmode
 
+import android.util.Log
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.hypot
@@ -13,6 +14,7 @@ data class Entity(
 )
 
 object PacketEngine {
+    private const val TAG = "FFGodMode"
     var MAGIC: Int = 0xFFFF
     var STATE_TYPE: Int = 2
     var STATE_ENTITY_COUNT_OFFSET: Int = 8
@@ -33,11 +35,12 @@ object PacketEngine {
     fun reset() { entities.clear() }
 
     fun feed(payload: ByteArray) {
-        if (payload.size < 4) return
+        if (payload.size < 5) return
         val buf = ByteBuffer.wrap(payload).order(ByteOrder.LITTLE_ENDIAN)
-        val magic = buf.short.toInt() and 0xFFFF
+        val magic = buf.getShort(0).toInt() and 0xFFFF
         if (magic != MAGIC) return
         val type = buf.get(4).toInt() and 0xFF
+        Log.d(TAG, "packet type=$type len=${payload.size}")
         if (type == STATE_TYPE) parseState(buf, payload)
     }
 

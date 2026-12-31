@@ -1,21 +1,45 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
+
 android {
     namespace 'com.sinan.ffgodmode'
     compileSdk 34
+
     defaultConfig {
         applicationId "com.sinan.ffgodmode"
         minSdk 28
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2)
+        versionName "1.2"
     }
+
+    signingConfigs {
+        custom {
+            storeFile file("keystore.jks")
+            storePassword "android"
+            keyAlias "ffgodmode"
+            keyPassword "android"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.custom
+        }
+        release {
+            signingConfig signingConfigs.custom
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = '17' }
 }
+
 dependencies {
     implementation 'androidx.core:core-ktx:1.13.1'
     implementation 'androidx.appcompat:appcompat:1.7.0'
