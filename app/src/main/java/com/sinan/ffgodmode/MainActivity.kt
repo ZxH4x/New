@@ -51,8 +51,12 @@ class MainActivity : AppCompatActivity() {
         root.addView(Button(this).apply {
             text = "Stop all"
             setOnClickListener {
-                stopService(Intent(this@MainActivity, PacketVpnService::class.java))
-                stopService(Intent(this@MainActivity, EspOverlayService::class.java))
+                val stopIntent = Intent(this@MainActivity, PacketVpnService::class.java).setAction(PacketVpnService.ACTION_STOP)
+                try { startService(stopIntent) } catch (_: Exception) {}
+                try { stopService(Intent(this@MainActivity, PacketVpnService::class.java)) } catch (_: Exception) {}
+                try { stopService(Intent(this@MainActivity, EspOverlayService::class.java)) } catch (_: Exception) {}
+                EntityExtractor.clear()
+                Toast.makeText(this@MainActivity, "Stopped", Toast.LENGTH_SHORT).show()
             }
         })
 
